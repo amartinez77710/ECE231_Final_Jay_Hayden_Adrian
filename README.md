@@ -3,13 +3,18 @@
 ## Student's Role for Completing Project 3
 
 ### The Coding Exercise
+
+**Objective:**
 Each student will contribute a sequence of logic regarding the control of the check gates and turnout gates.
+
+The goal is for each student to write a full function of gate decisions that will provide every resident with sufficient water based on that resident's water demand. Once every resident receives sufficient water OR the max amount of step is reached (100 steps), then simulation will stop and evaluate for a score. 
 
 Please take a look at the StudentSolution.cpp file for an example of how to interact with the function provided from the Gate Controller class. You will primarily write the logic for open and closing gates at particular states of the residents or particular time steps. The examples in StudentSolution.cpp includes a case where the gates are modified under a particular time step condition. 
 
 This is only one way to think about controlling the gates' behavior. Another way could be getting an update from when the Resident's along a canal path have enough water and then open the check gates to the next segment of the water. The choice is yours and you are welcome to create any helper functions that inform the gate decisions. 
 
 **Note: you are only allowed to use functions from Gate Controller or helper functions you designed inside StudentSolution.cpp.**
+
 
 ### The Powerpoint Presentation
 In addition to the coding exercise, we are requesting that you submit a brief 3 slide PowerPoint Presentation that highlights 2-3 observations you and your group members tracked during the field trip. This will regard any observations from your field site with with pictures and a few statements on how that could inform a realistic simulation. Please zip the powerpoint along with your code. 
@@ -52,4 +57,8 @@ For this exercise, the map of this simulation is a basic linear canal that conta
 The map current would look like this:
         
 HG-0 ---TO-1A---TO-1B---TO-1C----> HG-1-----TO-2A----TO-2B----> HG-2----TO-3A---->
+
+
+
+## Scoring in the Simulation
 
