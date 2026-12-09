@@ -4,44 +4,53 @@
 
 
 
-void solveProblems(WaterManager& manager)
-{
-	GateController* ctrl = manager.getController();
-    if (!ctrl) return;
+void solveProblems(WaterManager& manager){
 
-    while (!manager.allResidentsSatisfied() && manager.hasStepsRemaining()) 
-    {
+	GateController* ctrl = manager.getController();
+	if (!ctrl) return;
+	
+	
+	while (!manager.allResidentsSatisfied() && manager.hasStepsRemaining()){
         int step = manager.getStepCount();
 
-        if (step <= 13) 
+
+	//Our group decided that 3 time intervals will help us achieve a high score
+	//First Time Interval
+        if (step <= 13)	
 	
 	
         {
-            ctrl->setOpening("CHK-1", 0.2);
+
+            
+	    //Check Gate Status for first interval	
+	    ctrl->setOpening("CHK-1", 0.2);
 	    ctrl->closeGate("CHK-2");
 
-            // Open the resident turnouts 
+            //Opening the first 5 resident turn outs
+	    //1A, 1B, 1C were priority to fill first, 2A and 2B are only slightly opened to prevent spills
             ctrl->setOpening("TO-1A", 1);
             ctrl->setOpening("TO-1B", 1);
             ctrl->setOpening("TO-1C", 1);
-
-            
             ctrl->setOpening("TO-2A", 0.1);
             ctrl->setOpening("TO-2B", 0.1);
+
+	    //Keeping 3A closed for this interval
             ctrl->closeGate("TO-3A");
         }
 
 	if(13 < step && step < 27)
 	{
 
-	//Close previous gates
+	        //Check Gate Status for Second interval
 		ctrl->setOpening("CHK-1", 0.8);
 		ctrl->setOpening("CHK-2", 0.2);
+
+		//Closing first 3 residents (not priority this interval)
 		ctrl->closeGate("TO-1A");
 		ctrl->closeGate("TO-1B");
 		ctrl->closeGate("TO-1C");
 
-	//Open to the 2nd check gate residents
+		//2A and 2B are priority, with 3A receiving water slightly
 		ctrl->setOpening("TO-2A", 1);
 		ctrl->setOpening("TO-2B", 1);
 		ctrl->setOpening("TO-3A", 0.2);
@@ -49,17 +58,19 @@ void solveProblems(WaterManager& manager)
 
 	if(27 < step)
 	{
-	//Closing previous gates
+
+		//NO Check gate changes, same as previous
+		
+		//Closing 2A and 2B, (3A priority)	
 		ctrl->closeGate("TO-2A");
 		ctrl->closeGate("TO-2B");
 
-	//Opening last check gate for the last resident
+		//Opening last check gate for the last resident
 		ctrl->setOpening("TO-3A", 1);
 		ctrl->setOpening("CHK-2", 0.8);
 	}
 		
 
-		//maybe print each step
         std::cout<<"Step: " <<step <<std::endl;
         manager.printNetworkReport();
 		
