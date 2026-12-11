@@ -2,32 +2,23 @@
 #include "gate_controller.h"
 #include <iostream>
 
-
-
 void solveProblems(WaterManager& manager){
 
 	GateController* ctrl = manager.getController();
 
 	if (!ctrl) return;
 	
-	
 	while (!manager.allResidentsSatisfied() && manager.hasStepsRemaining()){
         int step = manager.getStepCount();
 
-
 	//Our group decided that 3 time intervals will help us achieve a high score
 	//First Time Interval
-        if (step <= 13)	
-	
-	
-        {
-
-            
+        if (step <= 13){
 	    //Check Gate Status for first interval	
 	    ctrl->setOpening("CHK-1", 0.35);
 	    ctrl->setOpening("CHK-2", 0.1);
 
-            //Opening the first 5 resident turn outs
+        //Opening the first 5 resident turn outs
 	    //1A, 1B, 1C were priority to fill first, 2A and 2B are only slightly opened to prevent spills
             ctrl->setOpening("TO-1A", 1);
             ctrl->setOpening("TO-1B", 1);
@@ -39,19 +30,11 @@ void solveProblems(WaterManager& manager){
             ctrl->closeGate("TO-3A");
         }
 
+	if(13 < step && step < 27){
 
-	if(13 < step && step < 27)
-	{
-
-	        //Check Gate Status for Second interval
+	    //Check Gate Status for Second interval
 		ctrl->setOpening("CHK-1", 0.8);
 		ctrl->setOpening("CHK-2", 0.5);
-
-		/*//Closing first 3 residents (not priority this interval)
-		ctrl->closeGate("TO-1A");
-		ctrl->closeGate("TO-1B");
-		ctrl->closeGate("TO-1C");
-		*/
 
 		//Keeping first 3 residents open to avoid spellage in reach 1
 		 ctrl->setOpening("TO-1A", 0.2);
@@ -64,9 +47,7 @@ void solveProblems(WaterManager& manager){
 		ctrl->setOpening("TO-3A", 0.5);
 	}
 
-	if(27 < step)
-	{
-
+	if(27 < step){
 		//Check Gate Status for Third interval
 		ctrl->setOpening("CHK-2", 1);
 		
@@ -78,7 +59,6 @@ void solveProblems(WaterManager& manager){
 		ctrl->setOpening("TO-3A", 1);
 	}
 		
-
         std::cout<<"Step: " <<step <<std::endl;
         manager.printNetworkReport();
 		
